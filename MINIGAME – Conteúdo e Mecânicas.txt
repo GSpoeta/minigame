@@ -1,0 +1,518 @@
+MINIGAME – Corrida de Carros
+
+Este é um projeto de um jogo de corrida e sobrevivência desenvolvido em Java, utilizando Programação Orientada a Objetos, interface gráfica com Java Swing e integração com banco de dados MySQL.
+
+O objetivo principal é controlar um veículo, trocar de faixa, desviar dos carros inimigos, realizar ultrapassagens, coletar bônus e sobreviver aos diferentes eventos que surgem durante a progressão.
+
+O jogo possui Single Player e Multiplayer Local, sistema de usuários, ranking, diferentes biomas, bônus, eventos especiais, polícia, helicóptero e aumento progressivo da dificuldade.
+
+Descrição do Jogo
+
+O jogador controla um carro em uma pista dividida em faixas. Os veículos inimigos aparecem durante a corrida e precisam ser evitados.
+
+Cada veículo ultrapassado aumenta a pontuação do jogador. Conforme o número de ultrapassagens aumenta, novos acontecimentos são liberados, como:
+
+mudança de cenário;
+caixas de bônus;
+aumento de velocidade;
+polícia;
+helicóptero;
+mensagens especiais;
+aumento da quantidade de inimigos.
+
+O jogo não possui um encerramento obrigatório. Mesmo depois de chegar ao último marco planejado, em 500 ultrapassagens, é possível continuar jogando.
+
+Modos de Jogo
+Single Player
+
+No modo Single Player existe apenas um jogador.
+
+Player 1:
+
+carro vermelho;
+controlado pelas setas do teclado;
+pista com 4 faixas.
+
+Até 499 ultrapassagens existem:
+
+2 carros inimigos simultaneamente.
+
+Depois de 500:
+
+3 carros inimigos simultaneamente.
+
+Multiplayer Local
+
+O Multiplayer permite que dois usuários cadastrados participem da mesma partida no mesmo computador.
+
+Antes da partida, o Player 2 precisa realizar seu próprio login.
+
+Player 1
+Carro vermelho;
+controles pelas setas do teclado.
+Player 2
+Carro verde-claro;
+controles:
+W – frente;
+S – trás;
+A – esquerda;
+D – direita.
+
+A pista Multiplayer possui 5 faixas.
+
+Até 499 ultrapassagens existem:
+
+3 carros inimigos simultaneamente.
+
+A partir de 500:
+
+4 carros inimigos simultaneamente.
+
+Os jogadores possuem pontuação, vidas e determinadas mecânicas independentes. Se um jogador for eliminado, o outro pode continuar a partida.
+
+Os carros dos dois jogadores também não podem simplesmente atravessar um ao outro.
+
+Sistema de Ultrapassagens
+
+As ultrapassagens são a principal forma de progressão.
+
+Quando um veículo inimigo passa pelo jogador sem ocorrer uma colisão, é contabilizada uma ultrapassagem.
+
+A pontuação determina:
+
+dificuldade;
+velocidade;
+bioma;
+aparecimento de bônus;
+eventos;
+polícia;
+helicóptero;
+mensagens especiais;
+quantidade de inimigos.
+Quantidade de inimigos
+Pontuação	Single Player	Multiplayer
+0–499	2	3
+500+	3	4
+
+Ao chegar em 500, portanto, o jogo fica permanentemente mais difícil.
+
+Biomas e Cenários
+
+O jogo possui diferentes ambientes que são alterados conforme a progressão.
+
+🌳 Estrada
+
+É o cenário tradicional da corrida.
+
+Possui elementos de decoração nas laterais, como:
+
+árvores;
+arbustos;
+vegetação;
+pista asfaltada.
+
+É utilizado principalmente nos primeiros estágios e nos intervalos entre eventos.
+
+🌑 Túnel
+
+O primeiro túnel aparece aproximadamente entre:
+
+50 e 80 ultrapassagens.
+
+Outro túnel aparece na região de:
+
+450 a 499 ultrapassagens.
+
+Durante o túnel, o visual da pista muda para representar um ambiente fechado.
+
+As linhas amarelas existentes em outros trechos da estrada são removidas no interior do túnel.
+
+🌉 Ponte
+
+A primeira ponte aparece aproximadamente entre:
+
+130 e 160 ultrapassagens.
+
+Uma segunda região de ponte começa em aproximadamente:
+
+370 ultrapassagens.
+
+O cenário possui:
+
+água nas laterais;
+estrutura de ponte;
+corrimões vermelhos;
+pista central para os veículos.
+🟤 Terra
+
+Próximo das 430 ultrapassagens, o jogador chega a uma região de terra.
+
+A aparência do solo é modificada para diferenciar essa parte da estrada tradicional.
+
+🏜️ Areia
+
+Ao chegar em:
+
+500 ultrapassagens
+
+o jogo entra no cenário de areia.
+
+Esse passa a ser o cenário utilizado após o conteúdo principal planejado.
+
+Além disso, depois de 500:
+
+não aparecem mais caixas de bônus;
+existe +1 inimigo;
+o jogador pode continuar tentando aumentar sua pontuação.
+Transições entre Biomas
+
+As mudanças de cenário foram desenvolvidas para não ocorrerem instantaneamente.
+
+Quando o jogador se aproxima de uma nova região, o novo cenário entra progressivamente pela parte superior da tela.
+
+Por exemplo:
+
+Estrada → Ponte
+
+A água começa a aparecer nas laterais enquanto o terreno anterior vai desaparecendo e a estrutura da ponte entra na tela.
+
+Estrada → Túnel
+
+A entrada do túnel aparece na parte superior e vai descendo junto com o movimento da pista.
+
+Isso cria a impressão de que o veículo realmente está chegando ao novo ambiente.
+
+Veículos
+🚗 Carro do Player 1
+
+Carro vermelho utilizado pelo jogador principal.
+
+No Single Player é o único carro controlável.
+
+No Multiplayer continua sendo controlado pelo primeiro usuário.
+
+🚙 Carro do Player 2
+
+Carro verde-claro disponível exclusivamente no Multiplayer.
+
+É controlado utilizando WASD.
+
+🚘 Carros inimigos
+
+São os principais obstáculos.
+
+Eles aparecem em diferentes faixas e precisam ser desviados.
+
+Quando são ultrapassados:
+
+Score +1
+
+A quantidade simultânea aumenta depois das 500 ultrapassagens.
+
+🚓 Polícia
+
+A polícia é um evento especial de perseguição.
+
+Ela aparece em determinados momentos da partida, incluindo marcos próximos de:
+
+80, 150, 245, 380 e 440 ultrapassagens.
+
+O carro policial fica atrás do jogador e tenta acompanhar suas movimentações.
+
+Existe um atraso de aproximadamente:
+
+0,5 segundo
+
+entre a troca de faixa do jogador e a reação da polícia.
+
+Isso cria uma mecânica em que o jogador pode tentar fazer a polícia seguir uma trajetória perigosa.
+
+Fazer a polícia bater
+
+Caso o jogador consiga fazer a polícia colidir com um veículo inimigo, recebe:
+
++10 ultrapassagens.
+
+No Multiplayer, a mecânica é adaptada para perseguir os jogadores presentes na partida.
+
+🚁 Helicóptero
+
+O jogo também possui eventos com helicóptero.
+
+Ele aparece aproximadamente entre:
+
+150–300 ultrapassagens
+
+e novamente entre:
+
+460–500 ultrapassagens.
+
+O helicóptero:
+
+é visto de cima;
+possui animação das hélices;
+permanece visualmente sobre determinada região da pista;
+não possui colisão;
+não mata o jogador;
+funciona como elemento visual/evento especial.
+🎁 Caixas de Bônus
+
+Durante a corrida podem aparecer caixas especiais.
+
+O jogador não sabe qual será o prêmio antes de coletá-la.
+
+Entre os bônus existentes estão:
+
+❤️ Vida Extra
+
+Permite sobreviver a uma colisão.
+
+Quando utilizada, a vida é consumida e o jogador recebe um aviso.
+
+➕ Ultrapassagens
+
+Adiciona ultrapassagens extras diretamente à pontuação.
+
+🐌 Câmera Lenta
+
+Diminui temporariamente a velocidade da pista.
+
+O efeito possui duração determinada e o tempo começa depois que o jogador fecha a mensagem do bônus.
+
+👻 Redução de inimigos
+
+Remove temporariamente um dos veículos inimigos.
+
+O jogo informa quantas ultrapassagens ainda faltam para o inimigo retornar.
+
+🔄 Troca de controles
+
+No Single Player existe um bônus capaz de alterar temporariamente a forma de controle do veículo.
+
+O jogador passa a utilizar WASD no lugar das setas.
+
+Bônus no Multiplayer
+
+Os jogadores podem coletar caixas separadamente.
+
+Alguns bônus pertencem apenas ao jogador que coletou a caixa, enquanto efeitos gerais podem afetar toda a partida.
+
+Uma vida extra também pode gerar situações em que seja possível recuperar um jogador eliminado.
+
+Após determinadas escolhas, o jogo utiliza uma contagem regressiva antes de continuar.
+
+Sistema de Vida
+
+Normalmente, uma colisão com um veículo inimigo pode eliminar o jogador.
+
+Caso possua uma vida extra, ela pode ser consumida para permitir que o jogador continue.
+
+No Multiplayer, cada jogador possui seu próprio estado.
+
+Isso significa que:
+
+Player 1 pode morrer enquanto Player 2 continua jogando, e vice-versa.
+
+A partida Multiplayer termina quando as condições de encerramento dos jogadores são atingidas.
+
+Contagem Regressiva
+
+Depois de mensagens ou determinadas escolhas, a corrida não volta instantaneamente.
+
+É apresentada uma contagem:
+
+3
+2
+1
+
+Depois disso, os timers e movimentos da partida são retomados.
+
+Isso evita que o jogador seja atingido imediatamente após fechar uma janela.
+
+Marcos e Mensagens Especiais
+🏆 110 ultrapassagens
+
+Ao atingir 110 ultrapassagens, o jogador recebe uma mensagem especial indicando que chegou ao objetivo original do jogo.
+
+Depois da mensagem, ele pode continuar jogando.
+
+🎬 220 ultrapassagens
+
+Ao atingir 220 ultrapassagens, é apresentado o evento/mensagem especial de créditos.
+
+O jogo também pode continuar após esse marco.
+
+🏁 500 ultrapassagens
+
+Ao chegar em 500, é apresentada uma mensagem especial informando que o jogador chegou ao final do conteúdo planejado.
+
+A mensagem é semelhante a:
+
+PARABÉNS!
+
+Agora você chegou no fim do jogo.
+
+Não planejei mais que isso.
+
+Porém, isso não encerra a partida.
+
+Depois da mensagem:
+
+500 pontos
+    ↓
+Mensagem especial
+    ↓
+3
+2
+1
+    ↓
+Continua
+    ↓
+Bioma de areia
+    ↓
++1 inimigo
+    ↓
+Sem novas caixas
+
+Assim, o jogador ainda pode tentar estabelecer recordes maiores.
+
+Sistema de Dificuldade
+
+A dificuldade aumenta durante a partida.
+
+Além da quantidade de inimigos, a velocidade da pista e dos obstáculos é utilizada para criar progressão.
+
+A velocidade geral também foi balanceada para permitir que os jogadores tenham tempo suficiente para reagir aos obstáculos, principalmente no Multiplayer.
+
+Menu Principal
+
+Depois do login, o usuário entra no Menu.
+
+O Menu apresenta:
+
+nome do jogador;
+melhor score;
+ranking;
+Single Player;
+Multiplayer;
+opção de sair/voltar.
+Ranking
+
+O jogo possui um ranking dos 3 melhores jogadores.
+
+São utilizados os dados armazenados no MySQL para apresentar os melhores resultados registrados.
+
+O sistema pode mostrar informações como:
+
+1. Jogador - Score - Data
+2. Jogador - Score - Data
+3. Jogador - Score - Data
+Tela de Resumo
+
+Quando uma partida termina, é apresentada uma tela de resumo.
+
+Ela pode apresentar informações como:
+
+jogador;
+score;
+tempo jogado;
+carros ultrapassados;
+caixas coletadas;
+bônus coletados;
+maior velocidade;
+motivo do encerramento.
+
+No Multiplayer existe um resumo adaptado para os dois jogadores.
+
+Ao fechar o resumo, o sistema retorna ao Menu mantendo o Player 1 logado.
+
+🧪 Sistema Secreto de Testes
+
+Existe no Menu um pequeno círculo utilizado durante o desenvolvimento.
+
+Ele possui três estados:
+
+Cor	Modo
+⚫ Preto	Jogo normal
+🔵 Azul	Modo de teste
+🟢 Verde	Modo imortal
+
+Ao clicar novamente depois do verde, retorna para preto.
+
+Modo azul
+
+Utilizado para limitar a partida durante testes, permitindo verificar rapidamente determinadas funções.
+
+Modo verde
+
+Ativa temporariamente a imortalidade dos jogadores, facilitando testes de cenários, bônus e eventos sem precisar reiniciar constantemente.
+
+Esse sistema foi criado principalmente como uma ferramenta interna de desenvolvimento.
+
+Banco de Dados
+
+O projeto utiliza MySQL para persistência dos usuários e resultados.
+
+Entre os dados armazenados estão:
+
+ID do usuário;
+nome;
+senha;
+melhor score;
+partidas;
+data da partida;
+pontuação.
+
+A comunicação entre Java e MySQL é realizada utilizando JDBC.
+
+Estrutura do Projeto
+
+O projeto é dividido em diferentes classes responsáveis por funções específicas.
+
+Entre as principais estão:
+
+Usuario — representa os dados de cada jogador.
+
+UsuarioDAO — realiza operações dos usuários no banco de dados.
+
+ConexaoDB — estabelece a conexão entre Java e MySQL.
+
+BancoUtils — cria e prepara as tabelas necessárias.
+
+Login — autenticação do Player 1.
+
+LoginPlayer2 — autenticação do segundo jogador para o Multiplayer.
+
+Cadastro — cadastro de novos usuários.
+
+Menu — menu principal e seleção do modo de jogo.
+
+Jogo — janela responsável por carregar a partida.
+
+PistaPanel — principal classe da jogabilidade. Controla pista, jogadores, inimigos, colisões, bônus, polícia, helicóptero, cenários, pontuação e eventos.
+
+TelaReplay — resumo da partida Single Player.
+
+TelaReplayMultiplayer — resumo da partida Multiplayer.
+
+Tecnologias Utilizadas
+
+O projeto utiliza:
+
+Java
+Java Swing
+Programação Orientada a Objetos
+Eventos de teclado
+Timers
+Java2D
+MySQL
+JDBC
+DAO
+NetBeans
+Objetivo do Projeto
+
+O objetivo do MINIGAME é aplicar de forma prática diversos conteúdos estudados durante o desenvolvimento em Java.
+
+Além de um simples jogo de desviar de carros, o projeto passou a possuir progressão, banco de dados, usuários, multiplayer local, diferentes cenários, eventos, bônus, ranking, estatísticas e dificuldade dinâmica.
+
+A partida começa como uma corrida simples, mas gradualmente apresenta novos elementos ao jogador, chegando ao marco de 500 ultrapassagens e permitindo continuar indefinidamente em busca de uma pontuação maior.
